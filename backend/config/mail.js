@@ -2,11 +2,11 @@
 import { Resend } from 'resend';
 
 export function isEmailConfigured() {
-  return Boolean(
-    process.env.RESEND_API_KEY?.trim() &&
-    process.env.RESEND_FROM_EMAIL?.trim() &&
-    process.env.RECEIVER_EMAIL?.trim()
-  );
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const sender = process.env.RESEND_FROM_EMAIL?.trim();
+  const receiver = process.env.RECEIVER_EMAIL?.trim();
+
+  return Boolean(apiKey && sender && receiver);
 }
 
 export function getReceiverEmail() {
