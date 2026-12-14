@@ -132,36 +132,14 @@ app.use((err, req, res, _next) => {
 export default app;
 
 // Start server outside Vercel
-if (!process.env.VERCEL) {
-  app.listen(PORT, async () => {
-    const configured = isEmailConfigured();
-    const autoReply = isAutoReplyEnabled();
 
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
     console.log(
       `Portfolio backend listening on port ${PORT} | ` +
       `CORS origins: ${allowedOrigins.join(', ')} | ` +
-      `emailConfigured=${configured} | autoReplyEnabled=${autoReply}`
+      `emailConfigured=${isEmailConfigured()} | ` +
+      `autoReplyEnabled=${isAutoReplyEnabled()}`
     );
-
-    if (!configured) {
-      console.warn('SMTP is not configured. Check backend/.env.');
-      return;
-    }
-
-    try {
-      const transporter = createTransporter();
-      await transporter.verify();
-
-      console.log(
-        `SMTP ready for delivery to ${getReceiverEmail()}`
-      );
-    } catch (error) {
-      const code = error?.code || 'SMTP_VERIFY_FAILED';
-      const responseCode = error?.responseCode || 'N/A';
-
-      console.error(
-        `SMTP verification failed [code=${code}, responseCode=${responseCode}]`
-      );
-    }
   });
 }
