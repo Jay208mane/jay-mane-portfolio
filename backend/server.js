@@ -50,11 +50,7 @@ const allowedOrigins = [
 
 app.use(cors({
   origin(origin, callback) {
-    if (!origin) return callback(null, true);
-
-    const normalized = origin.replace(/\/+$/, '');
-
-    if (allowedOrigins.includes(normalized)) {
+    if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ''))) {
       return callback(null, true);
     }
 
