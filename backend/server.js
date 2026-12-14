@@ -6,12 +6,9 @@ import dotenv from 'dotenv';
 import express from 'express';
 
 import {
-  createTransporter,
-  getReceiverEmail,
   isAutoReplyEnabled,
   isEmailConfigured,
 } from './config/mail.js';
-
 import contactRoutes from './routes/contactRoutes.js';
 
 const __filename = fileURLToPath(import.meta.url);
