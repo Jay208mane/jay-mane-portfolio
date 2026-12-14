@@ -21,19 +21,27 @@ dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 const app = express();
 const PORT = Number.parseInt(process.env.PORT || '5000', 10);
-// Serve the built React frontend before API CORS middleware.
+
+app.set('trust proxy', 1);
+
+// Frontend build directory
 const frontendDistPath = path.resolve(__dirname, '../dist');
+
+// Serve React frontend assets
 app.use(express.static(frontendDistPath));
 
 app.set('trust proxy', 1);
 
+// CORS configuration
 const configuredOrigins = (process.env.FRONTEND_URL || '')
   .split(',')
   .map((origin) => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean);
+
 const allowedOrigins = [
   ...new Set([
     'http://localhost:5173',
+    'https://jaymane-portfolio.onrender.com',
     'https://jay-mane-portfolio.vercel.app',
     'https://jay-mane-portfolio-3odk.vercel.app',
     ...configuredOrigins,
@@ -57,12 +65,10 @@ app.use(cors({
   credentials: false,
 }));
 
+// Parse JSON requests
 app.use(express.json({ limit: '16kb' }));
 
-// Serve the built React frontend from this same Express server in production.
-const frontendDistPath = path.resolve(__dirname, '../dist');
-app.use(express.static(frontendDistPath));
-
+// Backend health check
 app.get('/api/health', (_req, res) => {
   res.status(200).json({
     ok: true,
@@ -71,15 +77,22 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
+// Contact form API
 app.use('/api/contact', contactRoutes);
 
+// React frontend fallback
 app.get('*', (req, res, next) => {
   if (req.path.startsWith('/api/')) return next();
-  return res.sendFile(path.join(frontendDistPath, 'index.html'), (error) => {
-    if (error) next(error);
-  });
+
+  return res.sendFile(
+    path.join(frontendDistPath, 'index.html'),
+    (error) => {
+      if (error) next(error);
+    }
+  );
 });
 
+// Not found handler
 app.use((_req, res) => {
   res.status(404).json({
     success: false,
@@ -87,6 +100,7 @@ app.use((_req, res) => {
   });
 });
 
+// Error handler
 app.use((err, req, res, _next) => {
   if (err?.type === 'entity.parse.failed') {
     return res.status(400).json({
@@ -97,7 +111,11 @@ app.use((err, req, res, _next) => {
   }
 
   if (err?.message === 'Origin not allowed by CORS') {
-    console.warn('CORS request rejected for origin:', req.get('origin') || 'unknown');
+    console.warn(
+      'CORS request rejected for origin:',
+      req.get('origin') || 'unknown'
+    );
+
     return res.status(403).json({
       success: false,
       code: 'CORS_ORIGIN_DENIED',
@@ -105,7 +123,10 @@ app.use((err, req, res, _next) => {
     });
   }
 
-  console.error('Unhandled server error:', err?.message || 'UNKNOWN_ERROR');
+  console.error(
+    'Unhandled server error:',
+    err?.message || 'UNKNOWN_ERROR'
+  );
 
   return res.status(500).json({
     success: false,
@@ -114,17 +135,19 @@ app.use((err, req, res, _next) => {
   });
 });
 
-// Vercel imports this Express application as a serverless handler.
+// Export Express application
 export default app;
 
-// Local development only.
+// Start server outside Vercel
 if (!process.env.VERCEL) {
   app.listen(PORT, async () => {
     const configured = isEmailConfigured();
     const autoReply = isAutoReplyEnabled();
 
     console.log(
-      `Portfolio backend listening on port ${PORT} | CORS origins: ${allowedOrigins.join(', ')} | emailConfigured=${configured} | autoReplyEnabled=${autoReply}`
+      `Portfolio backend listening on port ${PORT} | ` +
+      `CORS origins: ${allowedOrigins.join(', ')} | ` +
+      `emailConfigured=${configured} | autoReplyEnabled=${autoReply}`
     );
 
     if (!configured) {
@@ -135,7 +158,10 @@ if (!process.env.VERCEL) {
     try {
       const transporter = createTransporter();
       await transporter.verify();
-      console.log(`SMTP ready for delivery to ${getReceiverEmail()}`);
+
+      console.log(
+        `SMTP ready for delivery to ${getReceiverEmail()}`
+      );
     } catch (error) {
       const code = error?.code || 'SMTP_VERIFY_FAILED';
       const responseCode = error?.responseCode || 'N/A';
