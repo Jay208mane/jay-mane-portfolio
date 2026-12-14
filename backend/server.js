@@ -21,6 +21,9 @@ dotenv.config({ path: path.resolve(__dirname, '.env') });
 
 const app = express();
 const PORT = Number.parseInt(process.env.PORT || '5000', 10);
+// Serve the built React frontend before API CORS middleware.
+const frontendDistPath = path.resolve(__dirname, '../dist');
+app.use(express.static(frontendDistPath));
 
 app.set('trust proxy', 1);
 
