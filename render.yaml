@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: jay-mane-portfolio
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: EMAIL_HOST
+        value: smtp.gmail.com
+      - key: EMAIL_PORT
+        value: "465"
+      - key: EMAIL_SECURE
+        value: "true"
+      - key: AUTO_REPLY_ENABLED
+        value: "true"
+      - key: RECEIVER_EMAIL
+        value: jaymane9174@gmail.com
