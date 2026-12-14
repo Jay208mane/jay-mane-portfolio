@@ -37,13 +37,11 @@ const configuredOrigins = (process.env.FRONTEND_URL || '')
   .filter(Boolean);
 
 const allowedOrigins = [
-  ...new Set([
-    'http://localhost:5173',
-    'https://jaymane-portfolio.onrender.com',
-    'https://jay-mane-portfolio.vercel.app',
-    'https://jay-mane-portfolio-3odk.vercel.app',
-    ...configuredOrigins,
-  ]),
+  "http://localhost:5173",
+  "https://jaymane-portfolio.onrender.com",
+  "https://jay-mane-portfolio.vercel.app",
+  "https://jay-mane-portfolio-3odk.vercel.app",
+  "https://jay-mane-portfolio-2003.onrender.com"
 ];
 
 // CORS configuration
