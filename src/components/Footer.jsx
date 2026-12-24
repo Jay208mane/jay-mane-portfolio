@@ -1,7 +1,6 @@
 import React from 'react';
 import { ArrowUp, Github, Linkedin } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '../data/profile';
-import MagneticButton from './MagneticButton';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -19,33 +18,24 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-[#0B1220]/85 backdrop-blur-xl">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <footer className="relative z-10 border-t border-white/[0.09] bg-[#09090B]">
+      <div className="mx-auto max-w-[1360px] px-5 py-12 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
-          {/* Left Identity */}
-          <div className="flex items-center gap-4">
-            <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#00D4FF]/40 bg-[#101827] font-display text-lg font-bold shadow-glow-cyan">
-              <span className="text-gradient-neon">{PROFILE.shortLogo}</span>
-            </span>
-            <div>
-              <p className="font-display text-lg font-bold text-[#F8FAFC]">
-                {PROFILE.name}
-              </p>
-              <p className="text-xs sm:text-sm text-[#CBD5E1]">
-                {PROFILE.title}
-              </p>
-            </div>
+          <div>
+            <p className="font-display text-lg font-semibold tracking-tight text-[#F5F3EE]">
+              {PROFILE.name}
+            </p>
+            <p className="mt-0.5 text-xs text-[#A19E95]">{PROFILE.title}</p>
           </div>
 
-          {/* Quick Navigation */}
           <nav aria-label="Footer navigation">
-            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-[#CBD5E1]">
+            <ul className="flex flex-wrap items-center gap-x-7 gap-y-2 text-sm text-[#A19E95]">
               {NAV_ITEMS.map((item) => (
                 <li key={item.id}>
                   <a
                     href={`#${item.id}`}
                     onClick={(e) => handleNavClick(e, item.id)}
-                    className="hover:text-[#00D4FF] transition-colors"
+                    className="hover:text-[#F5F3EE] transition-colors"
                   >
                     {item.label}
                   </a>
@@ -54,14 +44,13 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Socials & Back to Top */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-4">
             <a
               href={PROFILE.socials.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub Profile"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#101827] text-[#CBD5E1] hover:border-[#00D4FF] hover:text-[#00D4FF] transition-colors"
+              className="text-[#A19E95] hover:text-[#F59E0B] transition-colors"
             >
               <Github className="h-4 w-4" />
             </a>
@@ -70,25 +59,24 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn Profile"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#101827] text-[#CBD5E1] hover:border-[#8B5CF6] hover:text-[#8B5CF6] transition-colors"
+              className="text-[#A19E95] hover:text-[#F59E0B] transition-colors"
             >
               <Linkedin className="h-4 w-4" />
             </a>
-
-            <MagneticButton
+            <button
               type="button"
               onClick={scrollToTop}
               aria-label="Back to top"
-              className="ml-2 inline-flex items-center gap-1.5 rounded-full border border-[#00D4FF]/40 bg-[#101827] px-4 py-2 text-xs font-display font-semibold text-[#F8FAFC] hover:border-[#00D4FF] hover:shadow-glow-cyan transition-all"
+              className="ml-2 inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3.5 py-2 text-xs font-medium text-[#F5F3EE] hover:border-[#F59E0B] hover:text-[#F59E0B] transition-colors whitespace-nowrap shrink-0"
             >
-              <ArrowUp className="h-3.5 w-3.5 text-[#00D4FF]" />
+              <ArrowUp className="h-3.5 w-3.5" />
               <span>Top</span>
-            </MagneticButton>
+            </button>
           </div>
         </div>
 
-        <div className="mt-8 border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#CBD5E1]">
-          <p>
+        <div className="mt-8 border-t border-white/[0.06] pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#A19E95]">
+          <p className="tabular-nums">
             &copy; {currentYear} {PROFILE.name}. All rights reserved.
           </p>
           <p>{PROFILE.location}</p>

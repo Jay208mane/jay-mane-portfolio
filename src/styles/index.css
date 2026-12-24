@@ -4,27 +4,32 @@
 
 @layer base {
   :root {
-    --bg-primary: #070b14;
-    --bg-secondary: #0b1220;
-    --bg-card: #101827;
-    --accent-cyan: #00d4ff;
-    --accent-purple: #8b5cf6;
-    --text-primary: #f8fafc;
-    --text-secondary: #cbd5e1;
+    --bg-primary: #09090b;
+    --bg-surface: #111114;
+    --bg-elevated: #17171b;
+    --border-hairline: rgba(245, 243, 238, 0.09);
+    --border-strong: rgba(245, 243, 238, 0.18);
+    --accent-gold: #f59e0b;
+    --accent-gold-bright: #fbbf24;
+    --text-primary: #f5f3ee;
+    --text-secondary: #a19e95;
   }
 
   html {
-    background-color: #070b14;
-    color: #f8fafc;
-    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   body {
-    background-color: #070b14;
-    color: #f8fafc;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
     overflow-x: hidden;
     position: relative;
+    letter-spacing: 0.006em;
   }
 
   h1,
@@ -33,18 +38,26 @@
   h4,
   h5,
   h6 {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
     color: var(--text-primary);
-    opacity: 1;
+    text-wrap: balance;
   }
 
   p {
     color: var(--text-secondary);
-    opacity: 1;
+  }
+
+  ::selection {
+    background: rgba(245, 158, 11, 0.28);
+    color: #f5f3ee;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #f59e0b;
+    outline-offset: 3px;
   }
 }
 
-/* Custom cursor hiding only when active on pointer: fine devices */
+/* Custom cursor hiding only on pointer: fine devices when active */
 html.custom-cursor-enabled,
 html.custom-cursor-enabled body,
 html.custom-cursor-enabled a,
@@ -56,51 +69,90 @@ html.custom-cursor-enabled select {
   cursor: none !important;
 }
 
-/* Futuristic subtle grid overlay */
-.cyber-grid {
-  background-image:
-    linear-gradient(to right, rgba(0, 212, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(139, 92, 246, 0.04) 1px, transparent 1px);
-  background-size: 56px 56px;
+/* Subtle architectural film grain texture (zero external requests) */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
 }
 
-/* Glassmorphism surfaces */
-.glass-panel {
-  background: rgba(16, 24, 39, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-}
-
-.glass-panel-strong {
-  background: rgba(11, 18, 32, 0.82);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(0, 212, 255, 0.18);
-}
-
-/* Neon gradient text */
-.text-gradient-neon {
-  background: linear-gradient(135deg, #00d4ff 0%, #7dd3fc 35%, #8b5cf6 100%);
+/* Molten amber-gold editorial gradient text */
+.text-gold-gradient {
+  background: linear-gradient(125deg, #fde68a 0%, #f59e0b 52%, #d97706 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-/* Glowing animated border wrapper */
-.neon-ring-gradient {
-  background: conic-gradient(
-    from 0deg,
-    #00d4ff,
-    #8b5cf6,
-    #00d4ff,
-    rgba(0, 212, 255, 0.2),
-    #8b5cf6,
-    #00d4ff
-  );
+/* Subtle hairline underline link reveal */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
-/* Hide scrollbars cleanly for horizontal touch container on mobile */
+/* Cursor-tracking radial amber spotlight for architectural surfaces */
+.spotlight-card {
+  position: relative;
+  background-color: rgba(17, 17, 20, 0.88);
+  border: 1px solid rgba(245, 243, 238, 0.09);
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.spotlight-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(245, 158, 11, 0.11),
+    transparent 52%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.spotlight-card:hover {
+  border-color: rgba(245, 158, 11, 0.34);
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+/* Editorial solid surface (no heavy blur over WebGL) */
+.obsidian-panel {
+  background-color: rgba(17, 17, 20, 0.92);
+  border: 1px solid rgba(245, 243, 238, 0.09);
+}
+
+/* Refined marquee track */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Hide scrollbars cleanly */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -109,29 +161,28 @@ html.custom-cursor-enabled select {
   scrollbar-width: none;
 }
 
-/* Custom sleek scrollbar on desktop */
+/* Custom sleek dark scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #070b14;
+  background: #09090b;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, rgba(0, 212, 255, 0.45), rgba(139, 92, 246, 0.45));
+  background: rgba(245, 158, 11, 0.35);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, rgba(0, 212, 255, 0.75), rgba(139, 92, 246, 0.75));
+  background: rgba(245, 158, 11, 0.65);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
   }
-  .animate-spin-slow,
-  .animate-spin-reverse-slow,
-  .animate-float-slow,
-  .animate-pulse-glow {
+  .marquee-track,
+  .animate-marquee,
+  .animate-marquee-slow {
     animation: none !important;
   }
 }

@@ -30,7 +30,7 @@ export default function ScrollProgress() {
           trigger: document.documentElement,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 0.2,
+          scrub: 0.15,
         },
       });
     });
@@ -44,12 +44,12 @@ export default function ScrollProgress() {
   return (
     <div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 z-50 h-[3px] bg-transparent pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-50 h-[2px] bg-transparent pointer-events-none"
     >
       <div
         ref={barRef}
         style={{ transform: 'scaleX(0)' }}
-        className="h-full w-full origin-left bg-gradient-to-r from-[#00D4FF] via-[#60A5FA] to-[#8B5CF6] shadow-[0_0_12px_rgba(0,212,255,0.75)]"
+        className="h-full w-full origin-left bg-gradient-to-r from-[#D97706] via-[#F59E0B] to-[#FDE68A]"
       />
     </div>
   );

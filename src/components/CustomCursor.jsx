@@ -6,7 +6,7 @@ export default function CustomCursor() {
   const ringRef = useRef(null);
   const prefersReducedMotion = useReducedMotion();
   const [enabled, setEnabled] = useState(false);
-  const [cursorMode, setCursorMode] = useState('default'); // 'default' | 'pointer' | 'project'
+  const [cursorMode, setCursorMode] = useState('default');
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -17,10 +17,9 @@ export default function CustomCursor() {
     }
 
     const pointerQuery = window.matchMedia('(pointer: fine) and (hover: hover)');
-    const isTouchCapable =
-      'ontouchstart' in window && !pointerQuery.matches;
+    const isTouchOnly = 'ontouchstart' in window && !pointerQuery.matches;
 
-    if (!pointerQuery.matches || isTouchCapable) {
+    if (!pointerQuery.matches || isTouchOnly) {
       setEnabled(false);
       document.documentElement.classList.remove('custom-cursor-enabled');
       return undefined;
@@ -30,24 +29,15 @@ export default function CustomCursor() {
     document.documentElement.classList.add('custom-cursor-enabled');
 
     const handleMediaChange = (event) => {
-      if (!event.matches) {
-        setEnabled(false);
-        document.documentElement.classList.remove('custom-cursor-enabled');
-      } else {
-        setEnabled(true);
-        document.documentElement.classList.add('custom-cursor-enabled');
-      }
+      setEnabled(event.matches);
+      document.documentElement.classList.toggle('custom-cursor-enabled', event.matches);
     };
 
-    if (pointerQuery.addEventListener) {
-      pointerQuery.addEventListener('change', handleMediaChange);
-    }
+    pointerQuery.addEventListener?.('change', handleMediaChange);
 
     return () => {
       document.documentElement.classList.remove('custom-cursor-enabled');
-      if (pointerQuery.removeEventListener) {
-        pointerQuery.removeEventListener('change', handleMediaChange);
-      }
+      pointerQuery.removeEventListener?.('change', handleMediaChange);
     };
   }, [prefersReducedMotion]);
 
@@ -112,12 +102,12 @@ export default function CustomCursor() {
 
   if (!enabled) return null;
 
-  const ringDimensions =
+  const ringClass =
     cursorMode === 'project'
-      ? 'h-16 w-16 border-[#00D4FF]/80 bg-[#00D4FF]/10 shadow-[0_0_28px_rgba(0,212,255,0.4),0_0_40px_rgba(139,92,246,0.3)]'
+      ? 'h-16 w-16 border-[#F59E0B] bg-[#F59E0B]/15'
       : cursorMode === 'pointer'
-        ? 'h-12 w-12 border-[#8B5CF6]/80 bg-[#8B5CF6]/10 shadow-[0_0_24px_rgba(139,92,246,0.45)]'
-        : 'h-9 w-9 border-[#00D4FF]/55 bg-[#00D4FF]/5 shadow-[0_0_16px_rgba(0,212,255,0.28)]';
+        ? 'h-11 w-11 border-[#F5F3EE]/70 bg-[#F5F3EE]/5'
+        : 'h-8 w-8 border-[#F5F3EE]/30 bg-transparent';
 
   return (
     <div
@@ -128,10 +118,10 @@ export default function CustomCursor() {
     >
       <div
         ref={ringRef}
-        className={`fixed top-0 left-0 rounded-full border backdrop-blur-[1px] flex items-center justify-center transition-[width,height,border-color,background-color,box-shadow] duration-200 ease-out ${ringDimensions}`}
+        className={`fixed top-0 left-0 rounded-full border flex items-center justify-center transition-[width,height,border-color,background-color] duration-200 ease-out ${ringClass}`}
       >
         {cursorMode === 'project' && (
-          <span className="text-[9px] font-display font-semibold tracking-[0.2em] text-[#F8FAFC]">
+          <span className="font-mono text-[9px] font-medium tracking-[0.14em] text-[#F5F3EE]">
             VIEW
           </span>
         )}
@@ -139,8 +129,10 @@ export default function CustomCursor() {
 
       <div
         ref={dotRef}
-        className={`fixed top-0 left-0 rounded-full bg-[#00D4FF] shadow-[0_0_12px_#00D4FF,0_0_20px_#8B5CF6] transition-transform duration-75 ${
-          cursorMode === 'default' ? 'h-2 w-2' : 'h-1.5 w-1.5 bg-[#F8FAFC]'
+        className={`fixed top-0 left-0 rounded-full transition-colors duration-150 ${
+          cursorMode === 'default'
+            ? 'h-1.5 w-1.5 bg-[#F59E0B]'
+            : 'h-1 w-1 bg-[#F5F3EE]'
         }`}
       />
     </div>

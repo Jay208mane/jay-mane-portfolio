@@ -1,4 +1,3 @@
-const DEVELOPMENT_API_URL = 'http://localhost:5000';
 const configuredApiUrl = String(import.meta.env.VITE_API_URL || '').trim();
 
 function parseApiUrl(value) {
@@ -24,8 +23,5 @@ const isLocalApiUrl =
   hostname === '::1' ||
   /^127\./.test(hostname);
 
-export const API_BASE_URL = import.meta.env.DEV
-  ? configuredApiOrigin || DEVELOPMENT_API_URL
-  : configuredApiOrigin && !isLocalApiUrl
-    ? configuredApiOrigin
-    : configuredApiOrigin;
+export const API_BASE_URL =
+  configuredApiOrigin && !isLocalApiUrl ? configuredApiOrigin : '';

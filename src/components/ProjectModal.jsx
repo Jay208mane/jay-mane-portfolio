@@ -1,14 +1,15 @@
 import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle2, ExternalLink, Github, Layers, X } from 'lucide-react';
+import { ArrowRight, ExternalLink, Github, X } from 'lucide-react';
 import { PROFILE } from '../data/profile';
 
-export default function ProjectModal({ project, onClose }) {
+export default function ProjectModal({ project, onClose, onNext }) {
   useEffect(() => {
     if (!project) return undefined;
 
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') onClose();
+      if (event.key === 'ArrowRight' && onNext) onNext();
     };
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -18,7 +19,7 @@ export default function ProjectModal({ project, onClose }) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener('keydown', handleKeyDown);
     };
-  }, [project, onClose]);
+  }, [project, onClose, onNext]);
 
   return (
     <AnimatePresence>
@@ -30,134 +31,132 @@ export default function ProjectModal({ project, onClose }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[8000] flex items-center justify-center p-4 sm:p-6 bg-[#070B14]/85 backdrop-blur-md"
+          transition={{ duration: 0.22 }}
+          className="fixed inset-0 z-[8000] flex items-center justify-center p-4 sm:p-6 bg-[#09090B]/90"
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            key={project.id}
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.96 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: 16, scale: 0.97 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl glass-panel-strong p-6 sm:p-8 shadow-glow-dual"
+            className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl border border-white/12 bg-[#111114] shadow-editorial"
           >
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Close project details"
-              className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#101827] text-[#CBD5E1] hover:border-[#00D4FF]/60 hover:text-[#F8FAFC] transition-colors"
-            >
-              <X className="h-5 w-5" />
-            </button>
-
-            <div className="pr-12">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="font-display text-xs font-bold tracking-[0.25em] text-[#00D4FF]">
-                  PROJECT {project.number}
-                </span>
-                <span className="rounded-full border border-[#8B5CF6]/40 bg-[#8B5CF6]/10 px-3 py-0.5 text-xs font-medium text-[#F8FAFC]">
-                  {project.category}
-                </span>
-              </div>
-
-              <h3
-                id="project-modal-title"
-                className="mt-3 font-display text-2xl sm:text-3xl font-bold text-[#F8FAFC]"
-              >
-                {project.title}
-              </h3>
-              <p className="mt-1 font-display text-sm font-medium text-[#00D4FF]">
-                {project.subtitle}
-              </p>
-            </div>
-
-            {/* Futuristic Project Preview Banner */}
-            <div
-              className={`mt-6 relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br ${project.accent} p-6`}
-            >
-              <div className="cyber-grid absolute inset-0 opacity-60" />
-              <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#070B14]/70 px-3 py-1 text-[11px] font-display font-semibold tracking-widest text-[#00D4FF]">
-                    <Layers className="h-3.5 w-3.5" />
-                    {project.visualTag}
-                  </span>
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#CBD5E1]">
-                    {project.description}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Highlights */}
-            <div className="mt-6">
-              <h4 className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-[#CBD5E1]">
-                Key Capabilities
-              </h4>
-              <ul className="mt-3 space-y-2.5">
-                {project.highlights.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-2.5 text-sm text-[#F8FAFC]/90"
-                  >
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00D4FF]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Tech Stack */}
-            <div className="mt-6">
-              <h4 className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-[#CBD5E1]">
-                Technology Stack
-              </h4>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {project.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-[#00D4FF]/30 bg-[#00D4FF]/10 px-3.5 py-1 text-xs font-medium text-[#F8FAFC]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Footer actions */}
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
-              {project.repoUrl ? (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#00D4FF]/45 bg-[#00D4FF]/15 px-5 py-2.5 text-sm font-medium text-[#F8FAFC] hover:border-[#00D4FF] hover:shadow-glow-cyan transition-all"
-                >
-                  <Github className="h-4 w-4 text-[#00D4FF]" />
-                  <span>View Repository</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              ) : (
-                <a
-                  href={PROFILE.socials.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#101827] px-5 py-2.5 text-xs sm:text-sm font-medium text-[#CBD5E1] hover:border-[#00D4FF]/50 hover:text-[#F8FAFC] transition-all"
-                >
-                  <Github className="h-4 w-4 text-[#00D4FF]" />
-                  <span>Explore GitHub Profile</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+            {/* Full-bleed Studio Artwork Header */}
+            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#17171B]">
+              {project.image && (
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
               )}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#111114] via-[#111114]/35 to-transparent"
+              />
 
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-full bg-gradient-to-r from-[#00D4FF] to-[#8B5CF6] px-6 py-2.5 text-sm font-display font-semibold text-[#070B14] hover:brightness-110 transition-all"
+                aria-label="Close case study"
+                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 bg-[#09090B]/80 text-[#F5F3EE] hover:border-[#F59E0B] hover:text-[#F59E0B] transition-colors"
               >
-                Close
+                <X className="h-5 w-5" />
               </button>
+
+              <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-[#F5F3EE]/80 tabular-nums">
+                  <span className="font-mono text-[#F59E0B]">Project {project.number}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{project.category}</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="font-mono">{project.year}</span>
+                </div>
+                <h3
+                  id="project-modal-title"
+                  className="mt-2 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[#F5F3EE]"
+                >
+                  {project.displayTitle}
+                </h3>
+                <p className="mt-1 font-serif italic text-base sm:text-lg text-[#F59E0B]">
+                  {project.subtitle}
+                </p>
+              </div>
+            </div>
+
+            {/* Body Content */}
+            <div className="p-6 sm:p-8 space-y-8">
+              <p className="text-base leading-relaxed text-[#F5F3EE]/88 max-w-[64ch]">
+                {project.description}
+              </p>
+
+              {/* Key Capabilities Ledger */}
+              <div className="border-t border-white/[0.09] pt-6">
+                <h4 className="text-xs font-medium uppercase tracking-[0.16em] text-[#A19E95]">
+                  Key Capabilities
+                </h4>
+                <ul className="mt-4 divide-y divide-white/[0.06]">
+                  {project.highlights.map((item, idx) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-4 py-3 text-sm leading-relaxed text-[#F5F3EE]/85"
+                    >
+                      <span className="font-mono text-xs text-[#F59E0B] tabular-nums pt-0.5 shrink-0">
+                        0{idx + 1}
+                      </span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Tech Stack Inline Row */}
+              <div className="border-t border-white/[0.09] pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <h4 className="text-xs font-medium uppercase tracking-[0.16em] text-[#A19E95]">
+                  Technology Stack
+                </h4>
+                <p className="text-sm font-medium text-[#F5F3EE]">
+                  {project.tech.join(' · ')}
+                </p>
+              </div>
+
+              {/* Footer Actions */}
+              <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.09] pt-6">
+                <a
+                  href={project.repoUrl || PROFILE.socials.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 text-sm font-medium text-[#F5F3EE]/85 hover:text-[#F59E0B] transition-colors"
+                >
+                  <Github className="h-4 w-4" />
+                  <span>{project.repoUrl ? 'View Repository' : 'Explore GitHub Profile'}</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+
+                <div className="flex items-center gap-3">
+                  {onNext && (
+                    <button
+                      type="button"
+                      onClick={onNext}
+                      className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2.5 text-sm font-medium text-[#F5F3EE] hover:border-[#F59E0B] hover:text-[#F59E0B] transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <span>Next Project</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="rounded-lg bg-[#F5F3EE] px-5 py-2.5 text-sm font-semibold text-[#09090B] hover:bg-[#F59E0B] transition-colors whitespace-nowrap shrink-0"
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
             </div>
           </motion.div>
         </motion.div>

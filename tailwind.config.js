@@ -4,47 +4,43 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: {
-          primary: '#070B14',
-          secondary: '#0B1220',
-          card: '#101827',
+        obsidian: {
+          DEFAULT: '#09090B',
+          surface: '#111114',
+          elevated: '#17171B',
+          line: 'rgba(245, 243, 238, 0.09)',
         },
-        accent: {
-          cyan: '#00D4FF',
-          purple: '#8B5CF6',
+        ivory: {
+          DEFAULT: '#F5F3EE',
+          muted: '#A19E95',
+          subtle: '#706D65',
         },
-        text: {
-          primary: '#F8FAFC',
-          secondary: '#94A3B8',
+        gold: {
+          DEFAULT: '#F59E0B',
+          bright: '#FBBF24',
+          deep: '#D97706',
+          soft: 'rgba(245, 158, 11, 0.14)',
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        sans: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        serif: ['Fraunces', 'Georgia', 'serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       boxShadow: {
-        'glow-cyan': '0 0 25px rgba(0, 212, 255, 0.35)',
-        'glow-purple': '0 0 25px rgba(139, 92, 246, 0.35)',
-        'glow-dual': '0 0 35px rgba(0, 212, 255, 0.25), 0 0 55px rgba(139, 92, 246, 0.2)',
+        'gold-sm': '0 10px 30px -12px rgba(245, 158, 11, 0.35)',
+        'gold-lg': '0 24px 60px -20px rgba(245, 158, 11, 0.25)',
+        'editorial': '0 24px 80px -24px rgba(0, 0, 0, 0.85)',
       },
       animation: {
-        'spin-slow': 'spin 18s linear infinite',
-        'spin-reverse-slow': 'spinReverse 24s linear infinite',
-        'float-slow': 'floatSlow 6s ease-in-out infinite',
-        'pulse-glow': 'pulseGlow 3.5s ease-in-out infinite',
+        marquee: 'marquee 38s linear infinite',
+        'marquee-slow': 'marquee 56s linear infinite',
       },
       keyframes: {
-        spinReverse: {
-          '0%': { transform: 'rotate(360deg)' },
-          '100%': { transform: 'rotate(0deg)' },
-        },
-        floatSlow: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        pulseGlow: {
-          '0%, 100%': { opacity: '0.65' },
-          '50%': { opacity: '1' },
+        marquee: {
+          '0%': { transform: 'translateX(0%)' },
+          '100%': { transform: 'translateX(-50%)' },
         },
       },
     },

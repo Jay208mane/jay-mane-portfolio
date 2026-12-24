@@ -3,9 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Download, Menu, X } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '../data/profile';
 import { useScrollSpy } from '../hooks/useScrollSpy';
-import MagneticButton from './MagneticButton';
 
-const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
+const SECTION_IDS = ['home', ...NAV_ITEMS.map((item) => item.id)];
 
 export default function Navigation({ onDownloadResume }) {
   const activeId = useScrollSpy(SECTION_IDS);
@@ -13,9 +12,7 @@ export default function Navigation({ onDownloadResume }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -34,92 +31,83 @@ export default function Navigation({ onDownloadResume }) {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'py-3 bg-[#070B14]/75 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.45)]'
-          : 'py-5 bg-transparent'
+          ? 'py-3.5 bg-[#09090B]/92 border-b border-white/[0.09]'
+          : 'py-5 bg-transparent border-b border-transparent'
       }`}
     >
-      <nav
-        aria-label="Primary navigation"
-        className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
-      >
-        {/* Left: JM Logo */}
+      <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-8 px-5 sm:px-8 lg:px-12">
+        {/* Zone 1: Single-element brand wordmark */}
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, 'home')}
-          aria-label="Jay Deepak Mane Home"
-          className="group flex items-center gap-3 focus:outline-none"
+          className="font-display text-lg font-semibold tracking-tight text-[#F5F3EE] whitespace-nowrap shrink-0 hover:text-[#F59E0B] transition-colors duration-200"
         >
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-[#00D4FF]/40 bg-[#101827]/90 font-display text-base font-bold tracking-tight text-[#F8FAFC] shadow-[0_0_20px_rgba(0,212,255,0.2)] transition-all duration-300 group-hover:border-[#00D4FF] group-hover:shadow-glow-cyan">
-            <span className="text-gradient-neon">{PROFILE.shortLogo}</span>
-          </span>
-          <span className="hidden sm:inline-block font-display text-sm font-medium tracking-wide text-[#CBD5E1] group-hover:text-[#F8FAFC] transition-colors">
-            Jay Mane
-          </span>
+          Jay Mane
         </a>
 
-        {/* Center: Desktop Nav Links */}
-        <ul className="hidden md:flex items-center gap-1 rounded-full border border-white/10 bg-[#0B1220]/70 px-2 py-1.5 backdrop-blur-md">
+        {/* Zone 2: 5 clean single-line navigation links */}
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-8 text-sm font-medium"
+        >
           {NAV_ITEMS.map((item) => {
             const isActive = activeId === item.id;
             return (
-              <li key={item.id} className="relative">
-                <a
-                  href={`#${item.id}`}
-                  onClick={(e) => handleNavClick(e, item.id)}
-                  className={`relative z-10 block rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200 ${
-                    isActive
-                      ? 'text-[#F8FAFC]'
-                      : 'text-[#CBD5E1] hover:text-[#F8FAFC]'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeNavPill"
-                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-[#00D4FF]/20 to-[#8B5CF6]/25 border border-[#00D4FF]/40 shadow-[0_0_16px_rgba(0,212,255,0.22)]"
-                    />
-                  )}
-                  {item.label}
-                </a>
-              </li>
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => handleNavClick(e, item.id)}
+                className={`relative py-1 whitespace-nowrap shrink-0 transition-colors duration-200 ${
+                  isActive ? 'text-[#F5F3EE]' : 'text-[#A19E95] hover:text-[#F5F3EE]'
+                }`}
+              >
+                {item.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="activeNavUnderline"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    className="absolute left-0 right-0 -bottom-0.5 h-[1px] bg-[#F59E0B]"
+                  />
+                )}
+              </a>
             );
           })}
-        </ul>
+        </nav>
 
-        {/* Right: Download Resume & Mobile Toggle */}
-        <div className="flex items-center gap-3">
-          <MagneticButton
+        {/* Zone 3: 1 primary action */}
+        <div className="flex items-center gap-3 shrink-0">
+          <button
             type="button"
             onClick={onDownloadResume}
-            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-[#00D4FF]/40 bg-gradient-to-r from-[#00D4FF]/15 to-[#8B5CF6]/15 px-4 py-2 text-xs sm:text-sm font-medium text-[#F8FAFC] backdrop-blur-md transition-all duration-300 hover:border-[#00D4FF] hover:shadow-glow-cyan"
+            className="hidden md:inline-flex items-center gap-2 rounded-lg bg-[#F5F3EE] px-4 py-2 text-xs font-semibold tracking-wide text-[#09090B] hover:bg-[#F59E0B] transition-colors duration-200 whitespace-nowrap shrink-0"
           >
-            <Download className="h-4 w-4 text-[#00D4FF]" />
-            <span>Download Resume</span>
-          </MagneticButton>
+            <Download className="h-3.5 w-3.5" />
+            <span>Resume</span>
+          </button>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-[#101827]/80 text-[#F8FAFC] backdrop-blur-md hover:border-[#00D4FF]/50 transition-colors"
+            className="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-lg border border-white/15 bg-[#111114] text-[#F5F3EE] hover:border-[#F59E0B]/60 transition-colors"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-      </nav>
+      </div>
 
       {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -12 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.22 }}
-            className="md:hidden mx-4 mt-3 rounded-2xl glass-panel-strong p-4 shadow-glow-dual"
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden mx-4 mt-3 rounded-xl border border-white/10 bg-[#111114] p-4 shadow-editorial"
           >
-            <ul className="flex flex-col gap-1">
+            <ul className="flex flex-col divide-y divide-white/[0.06]">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeId === item.id;
                 return (
@@ -127,34 +115,27 @@ export default function Navigation({ onDownloadResume }) {
                     <a
                       href={`#${item.id}`}
                       onClick={(e) => handleNavClick(e, item.id)}
-                      className={`flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
-                        isActive
-                          ? 'bg-gradient-to-r from-[#00D4FF]/20 to-[#8B5CF6]/20 text-[#F8FAFC] border border-[#00D4FF]/35'
-                          : 'text-[#CBD5E1] hover:text-[#F8FAFC] hover:bg-white/5'
+                      className={`block py-3 text-sm font-medium transition-colors ${
+                        isActive ? 'text-[#F59E0B]' : 'text-[#F5F3EE]/85 hover:text-[#F5F3EE]'
                       }`}
                     >
-                      <span>{item.label}</span>
-                      {isActive && (
-                        <span className="h-2 w-2 rounded-full bg-[#00D4FF] shadow-[0_0_8px_#00D4FF]" />
-                      )}
+                      {item.label}
                     </a>
                   </li>
                 );
               })}
             </ul>
-            <div className="mt-3 pt-3 border-t border-white/10">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  onDownloadResume();
-                }}
-                className="w-full flex items-center justify-center gap-2 rounded-xl border border-[#00D4FF]/40 bg-gradient-to-r from-[#00D4FF]/15 to-[#8B5CF6]/20 px-4 py-2.5 text-sm font-medium text-[#F8FAFC]"
-              >
-                <Download className="h-4 w-4 text-[#00D4FF]" />
-                <span>Download Resume</span>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onDownloadResume();
+              }}
+              className="mt-4 w-full flex items-center justify-center gap-2 rounded-lg bg-[#F5F3EE] px-4 py-2.5 text-sm font-semibold text-[#09090B] hover:bg-[#F59E0B] transition-colors"
+            >
+              <Download className="h-4 w-4" />
+              <span>Download Resume</span>
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

@@ -1,10 +1,20 @@
+import talentxImg from '../assets/images/project_talentx_1798102127410.jpg';
+import nariShieldImg from '../assets/images/project_nari_shield_1798102130578.jpg';
+import undercoverImg from '../assets/images/project_undercover_1798102131568.jpg';
+import milkDairyImg from '../assets/images/project_milk_dairy_1798102131463.jpg';
+import aiSummarizerImg from '../assets/images/project_ai_summarizer_1798102132762.jpg';
+
+export const PROJECT_FILTERS = ['All', 'Full-Stack', 'Real-Time', 'AI'];
+
 export const PROJECTS = [
   {
     id: 'talentx',
     number: '01',
     title: 'TALENTX',
+    displayTitle: 'TalentX',
     subtitle: 'Freelance Marketplace',
-    category: 'MCA Project • Full Stack & AI',
+    category: 'MCA Project',
+    filterGroup: ['Full-Stack', 'AI'],
     description:
       'An MCA project for connecting clients and freelancers, with AI-assisted job descriptions and profile enhancement.',
     tech: ['MongoDB', 'Express.js', 'React', 'Node.js', 'AI Integration'],
@@ -14,17 +24,19 @@ export const PROJECTS = [
       'AI-assisted profile enhancement to help freelancers present their skills cleanly.',
       'Built on the MERN stack with modular REST endpoints and responsive UI.',
     ],
-    accent: 'from-cyan-400/30 via-sky-500/15 to-purple-500/30',
-    glowColor: '#00D4FF',
-    visualTag: 'MERN + AI MARKETPLACE',
+    image: talentxImg,
+    imageAlt: 'Smoked glass prisms connected by warm amber light beams on dark slate representing TalentX',
+    year: '2026',
     repoUrl: null,
   },
   {
     id: 'nari-shield',
     number: '02',
     title: 'NARI-SHIELD',
+    displayTitle: 'Nari-Shield',
     subtitle: "Women's Safety Application",
-    category: 'Mobile & Real-Time Safety',
+    category: 'Mobile Safety',
+    filterGroup: ['Real-Time', 'Full-Stack'],
     description:
       "A women's safety application with GPS-based safety functionality and real-time communication.",
     tech: ['React Native', 'Node.js', 'MongoDB'],
@@ -34,17 +46,19 @@ export const PROJECTS = [
       'MongoDB persistence for user safety contacts and alert records.',
       'Mobile-first interface focused on fast, accessible interaction.',
     ],
-    accent: 'from-purple-500/30 via-fuchsia-500/15 to-cyan-400/25',
-    glowColor: '#8B5CF6',
-    visualTag: 'GPS + REAL-TIME SAFETY',
+    image: nariShieldImg,
+    imageAlt: 'Brushed black titanium beacon with concentric golden topographic rings on basalt stone for Nari-Shield',
+    year: '2025',
     repoUrl: null,
   },
   {
     id: 'undercover',
     number: '03',
     title: 'UNDERCOVER',
+    displayTitle: 'Undercover',
     subtitle: 'Multiplayer Social Deduction Game',
-    category: 'Real-Time Multiplayer Web App',
+    category: 'Real-Time Game',
+    filterGroup: ['Real-Time', 'Full-Stack'],
     description:
       'A multiplayer social deduction game supporting English, Marathi and Hindi.',
     tech: ['React', 'Node.js', 'Socket.IO'],
@@ -54,17 +68,19 @@ export const PROJECTS = [
       'Interactive turn-based clue, voting, and role reveal experience.',
       'Built with React state transitions and a Node.js real-time backend.',
     ],
-    accent: 'from-cyan-400/25 via-indigo-500/20 to-purple-500/30',
-    glowColor: '#00D4FF',
-    visualTag: 'SOCKET.IO MULTIPLAYER',
+    image: undercoverImg,
+    imageAlt: 'Carved obsidian and brushed gold geometric chess pieces on a dark slate grid for Undercover',
+    year: '2025',
     repoUrl: null,
   },
   {
     id: 'milk-dairy',
     number: '04',
     title: 'MILK DAIRY MANAGEMENT SYSTEM',
+    displayTitle: 'Dairy Operations',
     subtitle: 'Digital Dairy Operations Platform',
-    category: 'Full-Stack Management System',
+    category: 'Management System',
+    filterGroup: ['Full-Stack'],
     description:
       'A digital dairy management application for managing customer records, milk quantities and rates.',
     tech: ['React', 'Express.js', 'MongoDB'],
@@ -74,17 +90,19 @@ export const PROJECTS = [
       'Express.js API layer paired with MongoDB for reliable data storage.',
       'Clean React dashboard tailored for straightforward daily operations.',
     ],
-    accent: 'from-sky-400/25 via-cyan-500/15 to-violet-500/25',
-    glowColor: '#00D4FF',
-    visualTag: 'RECORDS & RATE ENGINE',
+    image: milkDairyImg,
+    imageAlt: 'Frosted ceramic carafe and brushed brass measuring cylinder on dark stone for Milk Dairy Management System',
+    year: '2025',
     repoUrl: null,
   },
   {
     id: 'ai-summarizer',
     number: '05',
     title: 'AI TEXT SUMMARIZATION SYSTEM',
+    displayTitle: 'AI Summarizer',
     subtitle: 'Document Summarization & Report Generator',
-    category: 'Python & AI Utility',
+    category: 'Python & AI',
+    filterGroup: ['AI'],
     description:
       'An AI-powered application for summarizing documents and generating structured reports.',
     tech: ['Python', 'Streamlit', 'AI'],
@@ -94,9 +112,9 @@ export const PROJECTS = [
       'Interactive Streamlit web interface built in Python.',
       'Focused on clarity, quick turnaround, and practical document workflows.',
     ],
-    accent: 'from-purple-500/30 via-cyan-500/15 to-emerald-400/20',
-    glowColor: '#8B5CF6',
-    visualTag: 'PYTHON + STREAMLIT AI',
+    image: aiSummarizerImg,
+    imageAlt: 'Aligned smoked-glass plates focusing amber light into one sharp beam for AI Text Summarization System',
+    year: '2024',
     repoUrl: null,
   },
 ];

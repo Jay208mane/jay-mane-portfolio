@@ -1,14 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  AlertCircle,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-  Send,
-  Sparkles,
-} from 'lucide-react';
+import { AlertCircle, ArrowUpRight, CheckCircle2, Github, Linkedin } from 'lucide-react';
 import { API_BASE_URL } from '../config/api';
 import { PROFILE } from '../data/profile';
 import { useReducedMotion } from '../hooks/useReducedMotion';
@@ -34,9 +26,8 @@ export default function Contact({ onNotify }) {
   const prefersReducedMotion = useReducedMotion();
   const [form, setForm] = useState(INITIAL_FORM);
   const [errors, setErrors] = useState({});
-  const [focusedField, setFocusedField] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [statusFeedback, setStatusFeedback] = useState(null); // { type: 'success' | 'error', text: string }
+  const [statusFeedback, setStatusFeedback] = useState(null);
   const submitLockRef = useRef(false);
 
   const validate = () => {
@@ -65,15 +56,11 @@ export default function Contact({ onNotify }) {
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
-    if (statusFeedback) {
-      setStatusFeedback(null);
-    }
+    if (statusFeedback) setStatusFeedback(null);
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-
-    // Prevent duplicate rapid submissions
     if (submitLockRef.current || isSubmitting) return;
 
     const validationErrors = validate();
@@ -93,9 +80,7 @@ export default function Contact({ onNotify }) {
       const endpoint = `${API_BASE_URL}/api/contact`;
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: form.name.trim(),
           email: form.email.trim(),
@@ -107,13 +92,6 @@ export default function Contact({ onNotify }) {
       });
 
       const data = await response.json().catch(() => ({}));
-
-      if (!response.ok) {
-        console.error('Contact API request failed.', {
-          status: response.status,
-          code: typeof data?.code === 'string' ? data.code : 'UNSPECIFIED_API_ERROR',
-        });
-      }
 
       if (response.ok && data?.success) {
         const messageText = data.message || SUCCESS_MESSAGE;
@@ -151,12 +129,7 @@ export default function Contact({ onNotify }) {
         title: 'Delivery Failed',
         message: errorText,
       });
-    } catch (error) {
-      console.error('Contact API request could not be completed.', {
-        name: error instanceof Error ? error.name : 'UnknownError',
-        message:
-          error instanceof Error ? error.message : 'Unknown network error.',
-      });
+    } catch {
       setStatusFeedback({ type: 'error', text: FALLBACK_ERROR_MESSAGE });
       onNotify?.({
         type: 'error',
@@ -170,115 +143,96 @@ export default function Contact({ onNotify }) {
     }
   };
 
-  const inputBaseClass = (fieldName) =>
-    `w-full rounded-2xl border bg-[#070B14]/75 px-4 py-3.5 text-sm text-[#F8FAFC] placeholder-[#CBD5E1]/55 outline-none transition-all duration-300 ${
+  const inputClass = (fieldName) =>
+    `w-full bg-transparent border-b py-3.5 text-base text-[#F5F3EE] placeholder-[#706D65] outline-none transition-colors duration-200 ${
       errors[fieldName]
-        ? 'border-rose-400/80 shadow-[0_0_16px_rgba(251,113,133,0.2)]'
-        : focusedField === fieldName
-          ? 'border-[#00D4FF] shadow-[0_0_20px_rgba(0,212,255,0.25)]'
-          : 'border-white/15 hover:border-white/25'
+        ? 'border-rose-400'
+        : 'border-white/15 focus:border-[#F59E0B]'
     }`;
 
   return (
     <section
       id="contact"
-      className="relative z-10 py-24 sm:py-32 px-4 sm:px-6 lg:px-8"
+      className="relative z-10 py-24 sm:py-32 px-5 sm:px-8 lg:px-12 border-t border-white/[0.09]"
     >
-      <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          {/* Left Intro Column */}
+      <div className="mx-auto max-w-[1360px]">
+        <div className="grid grid-cols-1 gap-16 lg:grid-cols-12 lg:items-start">
+          {/* Left Closing Headline Column */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55 }}
-            className="lg:col-span-5"
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 space-y-8"
           >
-            <div className="mb-4 flex items-center gap-3">
-              <span className="h-[1px] w-10 bg-gradient-to-r from-[#00D4FF] to-[#8B5CF6]" />
-              <span className="font-display text-xs font-semibold uppercase tracking-[0.28em] text-[#00D4FF]">
-                Get In Touch
-              </span>
+            <div>
+              <p className="text-xs font-medium tracking-[0.16em] text-[#F59E0B] uppercase">
+                06. Contact
+              </p>
+              <h2 className="mt-4 font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.02] tracking-tight text-[#F5F3EE]">
+                Let&apos;s build something{' '}
+                <span className="font-serif italic font-normal text-gold-gradient">
+                  remarkable.
+                </span>
+              </h2>
+              <p className="mt-5 max-w-[44ch] text-base leading-relaxed text-[#A19E95]">
+                Open to discussing MERN stack roles, full-stack collaborations,
+                and product engineering opportunities.
+              </p>
             </div>
 
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-[#F8FAFC]">
-              LET&apos;S BUILD{' '}
-              <span className="text-gradient-neon">SOMETHING AMAZING.</span>
-            </h2>
-
-            <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#CBD5E1]">
-              Whether you want to discuss MERN stack web development, full-stack
-              project ideas, or collaboration opportunities, feel free to connect.
-            </p>
-
-            <div className="mt-8 space-y-4">
-              <div className="glass-panel rounded-2xl p-4 flex items-center gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#00D4FF]/35 bg-[#00D4FF]/10 text-[#00D4FF]">
-                  <MapPin className="h-5 w-5" />
-                </span>
-                <div>
-                  <p className="text-xs font-display uppercase tracking-wider text-[#CBD5E1]">
-                    Location
-                  </p>
-                  <p className="text-sm font-medium text-[#F8FAFC]">
-                    {PROFILE.location}
-                  </p>
-                </div>
+            <dl className="divide-y divide-white/[0.08] border-y border-white/[0.08] text-sm">
+              <div className="flex items-center justify-between gap-4 py-4">
+                <dt className="text-[#A19E95]">Location</dt>
+                <dd className="font-medium text-[#F5F3EE]">{PROFILE.location}</dd>
               </div>
-
-              <div className="glass-panel rounded-2xl p-4 flex items-center justify-between gap-4">
-                <div className="flex items-center gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#8B5CF6]/35 bg-[#8B5CF6]/10 text-[#8B5CF6]">
-                    <Mail className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-display uppercase tracking-wider text-[#CBD5E1]">
-                      Direct Profiles
-                    </p>
-                    <p className="text-sm font-medium text-[#F8FAFC]">
-                      GitHub &amp; LinkedIn
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2">
+              <div className="flex items-center justify-between gap-4 py-4">
+                <dt className="text-[#A19E95]">GitHub</dt>
+                <dd>
                   <a
                     href={PROFILE.socials.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="GitHub Profile"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#070B14] text-[#CBD5E1] hover:border-[#00D4FF] hover:text-[#00D4FF] transition-colors"
+                    className="inline-flex items-center gap-1.5 font-medium text-[#F5F3EE] hover:text-[#F59E0B] transition-colors"
                   >
                     <Github className="h-4 w-4" />
+                    <span>@Jay208mane</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
+                </dd>
+              </div>
+              <div className="flex items-center justify-between gap-4 py-4">
+                <dt className="text-[#A19E95]">LinkedIn</dt>
+                <dd>
                   <a
                     href={PROFILE.socials.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="LinkedIn Profile"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#070B14] text-[#CBD5E1] hover:border-[#8B5CF6] hover:text-[#8B5CF6] transition-colors"
+                    className="inline-flex items-center gap-1.5 font-medium text-[#F5F3EE] hover:text-[#F59E0B] transition-colors"
                   >
                     <Linkedin className="h-4 w-4" />
+                    <span>Jay Mane</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
-                </div>
+                </dd>
               </div>
-            </div>
+            </dl>
           </motion.div>
 
-          {/* Right Glassmorphism Contact Form */}
+          {/* Right Stationery-Style Hairline Contact Form */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: 0.1 }}
+            transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7"
           >
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="glass-panel-strong rounded-3xl p-6 sm:p-8 shadow-glow-dual space-y-5"
+              className="obsidian-panel rounded-xl p-6 sm:p-10 space-y-7"
             >
-              {/* Invisible anti-spam honeypot */}
+              {/* Anti-spam honeypot */}
               <div className="sr-only" aria-hidden="true">
                 <label htmlFor="contact-website">Website</label>
                 <input
@@ -292,11 +246,11 @@ export default function Contact({ onNotify }) {
                 />
               </div>
 
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-2 block font-display text-xs font-semibold uppercase tracking-[0.18em] text-[#CBD5E1]"
+                    className="block text-xs font-medium text-[#A19E95]"
                   >
                     Name
                   </label>
@@ -306,22 +260,20 @@ export default function Contact({ onNotify }) {
                     type="text"
                     value={form.name}
                     onChange={handleChange}
-                    onFocus={() => setFocusedField('name')}
-                    onBlur={() => setFocusedField(null)}
                     placeholder="Your name"
                     disabled={isSubmitting}
-                    className={inputBaseClass('name')}
                     aria-invalid={Boolean(errors.name)}
+                    className={inputClass('name')}
                   />
                   {errors.name && (
-                    <p className="mt-1.5 text-xs text-rose-400">{errors.name}</p>
+                    <p className="mt-2 text-xs text-rose-400">{errors.name}</p>
                   )}
                 </div>
 
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-2 block font-display text-xs font-semibold uppercase tracking-[0.18em] text-[#CBD5E1]"
+                    className="block text-xs font-medium text-[#A19E95]"
                   >
                     Email
                   </label>
@@ -331,15 +283,13 @@ export default function Contact({ onNotify }) {
                     type="email"
                     value={form.email}
                     onChange={handleChange}
-                    onFocus={() => setFocusedField('email')}
-                    onBlur={() => setFocusedField(null)}
                     placeholder="you@example.com"
                     disabled={isSubmitting}
-                    className={inputBaseClass('email')}
                     aria-invalid={Boolean(errors.email)}
+                    className={inputClass('email')}
                   />
                   {errors.email && (
-                    <p className="mt-1.5 text-xs text-rose-400">{errors.email}</p>
+                    <p className="mt-2 text-xs text-rose-400">{errors.email}</p>
                   )}
                 </div>
               </div>
@@ -347,7 +297,7 @@ export default function Contact({ onNotify }) {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="mb-2 block font-display text-xs font-semibold uppercase tracking-[0.18em] text-[#CBD5E1]"
+                  className="block text-xs font-medium text-[#A19E95]"
                 >
                   Subject
                 </label>
@@ -357,59 +307,55 @@ export default function Contact({ onNotify }) {
                   type="text"
                   value={form.subject}
                   onChange={handleChange}
-                  onFocus={() => setFocusedField('subject')}
-                  onBlur={() => setFocusedField(null)}
-                  placeholder="Project collaboration, opportunity, or inquiry"
+                  placeholder="Project collaboration, role, or inquiry"
                   disabled={isSubmitting}
-                  className={inputBaseClass('subject')}
                   aria-invalid={Boolean(errors.subject)}
+                  className={inputClass('subject')}
                 />
                 {errors.subject && (
-                  <p className="mt-1.5 text-xs text-rose-400">{errors.subject}</p>
+                  <p className="mt-2 text-xs text-rose-400">{errors.subject}</p>
                 )}
               </div>
 
               <div>
-                <div className="mb-2 flex items-center justify-between">
+                <div className="flex items-center justify-between">
                   <label
                     htmlFor="contact-message"
-                    className="font-display text-xs font-semibold uppercase tracking-[0.18em] text-[#CBD5E1]"
+                    className="block text-xs font-medium text-[#A19E95]"
                   >
                     Message
                   </label>
-                  <span className="text-xs font-mono text-[#CBD5E1]">
-                    {form.message.length} / {MAX_MESSAGE_LENGTH}
+                  <span className="font-mono text-xs text-[#A19E95] tabular-nums">
+                    {form.message.length}/{MAX_MESSAGE_LENGTH}
                   </span>
                 </div>
                 <textarea
                   id="contact-message"
                   name="message"
-                  rows={5}
+                  rows={4}
                   value={form.message}
                   onChange={handleChange}
-                  onFocus={() => setFocusedField('message')}
-                  onBlur={() => setFocusedField(null)}
-                  placeholder="Tell me about your idea or project..."
+                  placeholder="Tell me about your project or opportunity..."
                   disabled={isSubmitting}
-                  className={`${inputBaseClass('message')} resize-none`}
                   aria-invalid={Boolean(errors.message)}
+                  className={`${inputClass('message')} resize-none`}
                 />
                 {errors.message && (
-                  <p className="mt-1.5 text-xs text-rose-400">{errors.message}</p>
+                  <p className="mt-2 text-xs text-rose-400">{errors.message}</p>
                 )}
               </div>
 
               {statusFeedback && (
                 <div
                   role="status"
-                  className={`flex items-center gap-2.5 rounded-2xl border px-4 py-3 text-xs sm:text-sm ${
+                  className={`flex items-center gap-2.5 rounded-lg border px-4 py-3 text-xs sm:text-sm ${
                     statusFeedback.type === 'success'
-                      ? 'border-[#00D4FF]/40 bg-[#00D4FF]/10 text-[#F8FAFC]'
+                      ? 'border-[#F59E0B]/40 bg-[#F59E0B]/10 text-[#F5F3EE]'
                       : 'border-rose-400/45 bg-rose-500/10 text-rose-200'
                   }`}
                 >
                   {statusFeedback.type === 'success' ? (
-                    <Sparkles className="h-4 w-4 shrink-0 text-[#00D4FF]" />
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-[#F59E0B]" />
                   ) : (
                     <AlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
                   )}
@@ -418,24 +364,25 @@ export default function Contact({ onNotify }) {
               )}
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                <p className="text-xs text-[#CBD5E1]">
-                  Messages are delivered directly to Jay&apos;s inbox.
+                <p className="text-xs text-[#A19E95]">
+                  Delivered directly to Jay&apos;s inbox.
                 </p>
 
                 <MagneticButton
                   type="submit"
+                  strength={0.2}
                   disabled={isSubmitting}
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00D4FF] to-[#8B5CF6] px-7 py-3.5 text-sm font-display font-semibold text-[#070B14] shadow-glow-dual transition-all duration-300 hover:brightness-110 disabled:opacity-60 disabled:pointer-events-none"
+                  className="inline-flex items-center gap-2.5 rounded-lg bg-[#F5F3EE] px-7 py-3.5 text-sm font-semibold text-[#09090B] hover:bg-[#F59E0B] transition-colors duration-200 disabled:opacity-60 disabled:pointer-events-none whitespace-nowrap shrink-0"
                 >
                   {isSubmitting ? (
                     <>
-                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#070B14] border-t-transparent" />
-                      <span>Sending message...</span>
+                      <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#09090B] border-t-transparent" />
+                      <span>Sending</span>
                     </>
                   ) : (
                     <>
                       <span>Send Message</span>
-                      <Send className="h-4 w-4" />
+                      <ArrowUpRight className="h-4 w-4" />
                     </>
                   )}
                 </MagneticButton>

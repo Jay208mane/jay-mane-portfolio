@@ -1,127 +1,13 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import {
-  Atom,
-  Code2,
-  Cpu,
-  Database,
-  GitBranch,
-  Github,
-  Layers,
-  Palette,
-  Server,
-  Sparkles,
-  Terminal,
-  Wrench,
-} from 'lucide-react';
 import { SKILL_CATEGORIES, SKILLS } from '../data/skills';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
-const ICON_MAP = {
-  code: Code2,
-  palette: Palette,
-  sparkles: Sparkles,
-  atom: Atom,
-  server: Server,
-  layers: Layers,
-  terminal: Terminal,
-  database: Database,
-  cpu: Cpu,
-  gitBranch: GitBranch,
-  github: Github,
-  wrench: Wrench,
-};
-
-const SkillCard = React.forwardRef(function SkillCard(
-  { skill, index, prefersReducedMotion },
-  ref
-) {
-  const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
-  const Icon = ICON_MAP[skill.iconKey] || Code2;
-  const isCyan = skill.accent === 'cyan';
-
-  const handleMouseMove = (event) => {
-    if (prefersReducedMotion) return;
-    if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    setTilt({
-      rotateX: Number((-y * 14).toFixed(2)),
-      rotateY: Number((x * 14).toFixed(2)),
-    });
-  };
-
-  const resetTilt = () => setTilt({ rotateX: 0, rotateY: 0 });
-
-  return (
-    <motion.div
-      ref={ref}
-      layout
-      initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.92 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.32) }}
-      style={{ perspective: 800 }}
-    >
-      <div
-        onMouseMove={handleMouseMove}
-        onMouseLeave={resetTilt}
-        style={{
-          transform: `rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
-          transition:
-            tilt.rotateX === 0 && tilt.rotateY === 0
-              ? 'transform 0.35s ease-out'
-              : 'transform 0.08s ease-out',
-        }}
-        className={`group relative h-full overflow-hidden rounded-2xl glass-panel p-6 transition-all duration-300 ${
-          isCyan
-            ? 'hover:border-[#00D4FF]/55 hover:shadow-glow-cyan'
-            : 'hover:border-[#8B5CF6]/55 hover:shadow-glow-purple'
-        }`}
-      >
-        {/* Ambient hover gradient */}
-        <div
-          aria-hidden="true"
-          className={`pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full blur-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${
-            isCyan ? 'bg-[#00D4FF]/20' : 'bg-[#8B5CF6]/25'
-          }`}
-        />
-
-        <div className="relative z-10 flex items-start justify-between gap-4">
-          <motion.div
-            animate={prefersReducedMotion ? undefined : { y: [0, -4, 0] }}
-            transition={{
-              duration: 3.4,
-              repeat: Infinity,
-              ease: 'easeInOut',
-              delay: (index % 4) * 0.35,
-            }}
-            className={`flex h-12 w-12 items-center justify-center rounded-xl border ${
-              isCyan
-                ? 'border-[#00D4FF]/35 bg-[#00D4FF]/10 text-[#00D4FF]'
-                : 'border-[#8B5CF6]/35 bg-[#8B5CF6]/10 text-[#8B5CF6]'
-            }`}
-          >
-            <Icon className="h-6 w-6" />
-          </motion.div>
-
-          <span className="rounded-full border border-white/10 bg-[#0B1220]/80 px-2.5 py-0.5 text-[11px] font-medium text-[#CBD5E1]">
-            {skill.category}
-          </span>
-        </div>
-
-        <h3 className="relative z-10 mt-5 font-display text-lg font-bold text-[#F8FAFC] group-hover:text-gradient-neon transition-colors">
-          {skill.name}
-        </h3>
-        <p className="relative z-10 mt-1.5 text-sm leading-relaxed text-[#CBD5E1]">
-          {skill.role}
-        </p>
-      </div>
-    </motion.div>
-  );
-});
+function updateSpotlight(event) {
+  const rect = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+  event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
+}
 
 export default function Skills() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -135,32 +21,31 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="relative z-10 py-24 sm:py-32 px-4 sm:px-6 lg:px-8"
+      className="relative z-10 py-24 sm:py-32 px-5 sm:px-8 lg:px-12"
     >
-      <div className="mx-auto max-w-6xl">
-        {/* Header */}
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto max-w-[1360px]">
+        {/* Header + Category Tabs */}
+        <div className="flex flex-col gap-8 border-b border-white/[0.09] pb-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="mb-4 flex items-center gap-3">
-              <span className="h-[1px] w-10 bg-gradient-to-r from-[#00D4FF] to-[#8B5CF6]" />
-              <span className="font-display text-xs font-semibold uppercase tracking-[0.28em] text-[#00D4FF]">
-                Technical Stack
+            <p className="text-xs font-medium tracking-[0.16em] text-[#F59E0B] uppercase">
+              03. Technical Stack
+            </p>
+            <h2 className="mt-3 font-display text-3xl sm:text-5xl font-semibold tracking-tight text-[#F5F3EE]">
+              Skills &amp;{' '}
+              <span className="font-serif italic font-normal text-gold-gradient">
+                Capabilities
               </span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#F8FAFC]">
-              Core Skills &amp; <span className="text-gradient-neon">Technologies</span>
             </h2>
-            <p className="mt-3 max-w-xl text-sm sm:text-base text-[#CBD5E1]">
-              Tools and technologies I use to architect full-stack MERN applications,
-              real-time backends, and AI-powered utilities.
+            <p className="mt-4 max-w-[52ch] text-sm sm:text-base leading-relaxed text-[#A19E95]">
+              Core technologies and tooling behind every full-stack platform,
+              real-time service, and AI utility I build.
             </p>
           </div>
 
-          {/* Category Filter */}
           <div
             role="tablist"
             aria-label="Filter skills by category"
-            className="flex flex-wrap gap-2"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2"
           >
             {SKILL_CATEGORIES.map((category) => {
               const selected = activeCategory === category;
@@ -171,32 +56,62 @@ export default function Skills() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveCategory(category)}
-                  className={`rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-all duration-200 ${
-                    selected
-                      ? 'bg-gradient-to-r from-[#00D4FF]/25 to-[#8B5CF6]/25 text-[#F8FAFC] border border-[#00D4FF]/55 shadow-glow-cyan'
-                      : 'border border-white/10 bg-[#101827]/70 text-[#CBD5E1] hover:text-[#F8FAFC] hover:border-white/25'
+                  className={`relative pb-2 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 ${
+                    selected ? 'text-[#F5F3EE]' : 'text-[#A19E95] hover:text-[#F5F3EE]'
                   }`}
                 >
                   {category}
+                  {selected && (
+                    <motion.span
+                      layoutId="skillCategoryUnderline"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-[#F59E0B]"
+                    />
+                  )}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Skills Grid */}
+        {/* Architectural Spotlight Matrix */}
         <motion.div
           layout
-          className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+          className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
         >
           <AnimatePresence mode="popLayout">
             {filteredSkills.map((skill, index) => (
-              <SkillCard
+              <motion.div
                 key={skill.name}
-                skill={skill}
-                index={index}
-                prefersReducedMotion={prefersReducedMotion}
-              />
+                layout
+                onMouseMove={updateSpotlight}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.96 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.4,
+                  delay: Math.min(index * 0.03, 0.24),
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+                className="spotlight-card group rounded-xl p-6 flex flex-col justify-between min-h-[152px]"
+              >
+                <div className="flex items-center justify-between gap-4 text-xs text-[#A19E95]">
+                  <span className="font-mono tabular-nums text-[#F59E0B]/85">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span>{skill.category}</span>
+                </div>
+
+                <div className="mt-8">
+                  <h3 className="font-display text-xl font-semibold tracking-tight text-[#F5F3EE] group-hover:text-[#F59E0B] transition-colors duration-200">
+                    {skill.name}
+                  </h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#A19E95]">
+                    {skill.role}
+                  </p>
+                </div>
+              </motion.div>
             ))}
           </AnimatePresence>
         </motion.div>

@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 
 import { ScrollTrigger } from './animations/gsapConfig';
 import CustomCursor from './components/CustomCursor';
 import Footer from './components/Footer';
+import MarqueeRibbon from './components/MarqueeRibbon';
 import Navigation from './components/Navigation';
 import ScrollProgress from './components/ScrollProgress';
 import Toast from './components/Toast';
@@ -42,27 +43,29 @@ export default function App() {
   const handleDownloadResume = useResumeDownload(showToast);
 
   return (
-    <div className="relative min-h-screen bg-[#070B14] text-[#F8FAFC] overflow-x-clip">
-      {/* Lazy-loaded 3D interactive backdrop */}
+    <div className="relative min-h-screen bg-[#09090B] text-[#F5F3EE] overflow-x-clip">
+      {/* Lazy-loaded custom GLSL Obsidian & Molten Gold 3D wave backdrop */}
       <Suspense fallback={null}>
         <ThreeDBackground />
       </Suspense>
 
-      {/* Desktop custom cursor */}
+      {/* Desktop precision cursor */}
       <CustomCursor />
 
-      {/* Top scroll progress indicator */}
+      {/* Ultra-thin molten gold scroll progress hairline */}
       <ScrollProgress />
 
-      {/* Sticky glassmorphism navigation */}
+      {/* Clean 3-zone top navigation */}
       <Navigation onDownloadResume={handleDownloadResume} />
 
-      {/* Main portfolio flow */}
+      {/* Editorial Monograph Flow */}
       <main className="relative z-10">
         <Hero onDownloadResume={handleDownloadResume} />
+        <MarqueeRibbon />
         <About />
-        <Skills />
         <Projects />
+        <MarqueeRibbon />
+        <Skills />
         <Journey />
         <GitHubSection />
         <Contact onNotify={showToast} />
