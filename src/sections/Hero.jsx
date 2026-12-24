@@ -179,39 +179,35 @@ export default function Hero({ onDownloadResume }) {
             </motion.div>
           </div>
 
-          {/* Right Editorial Portrait Column */}
+          {/* Right Editorial Cutout Portrait (no card box) */}
           <motion.div
-            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.85, delay: 0.14, ease }}
-            className="lg:col-span-5 flex justify-center lg:justify-end"
+            className="hidden lg:flex lg:col-span-5 justify-end"
           >
             <div
               ref={frameRef}
               onMouseMove={handleFrameMove}
               onMouseLeave={resetFrame}
               style={{ perspective: 1100 }}
-              className="relative w-full max-w-[390px] sm:max-w-[420px]"
+              className="relative w-full max-w-[400px] sm:max-w-[460px] flex items-end justify-center"
             >
-              {/* Subtle corner architectural framing hairlines */}
-              <span
+              {/* Soft ambient warm glow directly behind portrait on the open canvas */}
+              <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-2.5 -left-2.5 h-6 w-6 border-t border-l border-[#F59E0B]/70"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-2.5 -right-2.5 h-6 w-6 border-b border-r border-[#F59E0B]/70"
+                className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[78%] w-[78%] rounded-full bg-[radial-gradient(circle,rgba(245,158,11,0.16)_0%,rgba(245,158,11,0.04)_48%,transparent_72%)] blur-2xl"
               />
 
               <div
                 style={{
-                  transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                  transform: `rotateX(${tilt.rx * 0.6}deg) rotateY(${tilt.ry * 0.6}deg)`,
                   transition:
                     tilt.rx === 0 && tilt.ry === 0
                       ? 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)'
                       : 'transform 0.12s ease-out',
                 }}
-                className="group relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-white/10 bg-[#111114] shadow-editorial"
+                className="relative w-full"
               >
                 {hasProfilePhoto ? (
                   <img
@@ -219,41 +215,15 @@ export default function Hero({ onDownloadResume }) {
                     alt="Jay Deepak Mane — MERN Stack Developer"
                     referrerPolicy="no-referrer"
                     onError={() => setHasProfilePhoto(false)}
-                    className="h-full w-full object-cover object-top grayscale-[28%] contrast-[1.05] transition-all duration-700 ease-out group-hover:grayscale-0 group-hover:scale-[1.03]"
+                    className="relative z-10 w-full h-auto max-h-[540px] object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.85)] [mask-image:linear-gradient(to_bottom,black_84%,transparent_100%)]"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-[#141418]">
+                  <div className="flex aspect-[4/5] w-full items-center justify-center">
                     <span className="font-serif italic text-6xl text-[#F59E0B]/80">
                       JM
                     </span>
                   </div>
                 )}
-
-                {/* Warm dark scrim for caption legibility */}
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#09090B]/92 via-[#09090B]/40 to-transparent"
-                />
-
-                {/* Pointer-tracking golden specular sheen */}
-                <div
-                  aria-hidden="true"
-                  style={{
-                    background: `radial-gradient(280px circle at ${tilt.gx}% ${tilt.gy}%, rgba(245,158,11,0.18), transparent 60%)`,
-                  }}
-                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                />
-
-                {/* Minimal editorial portrait plate caption */}
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between px-5 py-4 text-xs text-[#F5F3EE]">
-                  <div>
-                    <p className="font-medium text-[#F5F3EE]">{PROFILE.name}</p>
-                    <p className="text-[#A19E95]">{PROFILE.title}</p>
-                  </div>
-                  <span className="font-mono tabular-nums text-[#F59E0B]/90">
-                    2026
-                  </span>
-                </div>
               </div>
             </div>
           </motion.div>

@@ -5,7 +5,7 @@ export const PROFILE = {
   location: 'Miraj, Maharashtra, India',
   tagline: 'Crafting responsive full-stack platforms, real-time multiplayer systems, and AI-assisted web products.',
   availability: 'Available for opportunities',
-  photoPath: '/images/profile.jpeg',
+  photoPath: '/assets/aistudio/Jay_ca4e8b84.png',
   resumePath: '/resume/Jay_Deepak_Mane_Resume.pdf',
   resumeFilename: 'Jay_Deepak_Mane_Resume.pdf',
   typingRoles: [
